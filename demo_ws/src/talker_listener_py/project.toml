@@ -1,0 +1,27 @@
+# Package descriptor consumed by ros2ex (src/unwrap_package.py).
+# package.xml, setup.py, setup.cfg and requirements.txt are generated from this file.
+
+[package]
+name        = "talker_listener_py"
+version     = "0.1.0"
+description = "Minimal rclpy publisher/subscriber pair used as a ros2ex demo."
+license     = "MIT"
+maintainer  = "David Noronha"
+email       = "you@example.com"
+build_type  = "ament_python"
+
+[python]
+requires = ["setuptools"]
+
+[[python.scripts]]
+name   = "talker"
+target = "talker_listener_py.talker:main"
+
+[[python.scripts]]
+name   = "listener"
+target = "talker_listener_py.listener:main"
+
+[dependencies]
+depend      = ["rclpy", "std_msgs"]
+exec_depend = ["launch", "launch_ros"]
+test_depend = ["python3-pytest"]

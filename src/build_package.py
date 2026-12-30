@@ -4,6 +4,7 @@ import sys
 import argparse
 import subprocess
 import shutil
+import shlex
 import xml.etree.ElementTree as ET
 import toml
 from pathlib import Path
@@ -483,7 +484,7 @@ def main():
         source_cmds = get_source_commands(distro, workspace_root)
 
         def run_in_sourced_env(cmd_list):
-            cmd_str = " ".join(cmd_list)
+            cmd_str = shlex.join(cmd_list)
             full_cmd = " && ".join(source_cmds + [cmd_str])
             print(f"{CYAN}$ {full_cmd}{RESET}\n")
             
@@ -539,7 +540,6 @@ def main():
                 "-B", build_dir
             ]
             if args.cmake_args:
-                import shlex
                 configure_cmd.extend(shlex.split(args.cmake_args))
 
             print(f"{BLUE}{BOLD}--> Configuring CMake...{RESET}")

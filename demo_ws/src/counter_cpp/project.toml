@@ -1,0 +1,25 @@
+# Package descriptor consumed by ros2ex (src/unwrap_package.py).
+# package.xml and CMakeLists.txt are generated from this file.
+
+[package]
+name        = "counter_cpp"
+version     = "0.1.0"
+description = "Minimal rclcpp demo: a small library plus a node that publishes a running count."
+license     = "MIT"
+maintainer  = "David Noronha"
+email       = "you@example.com"
+build_type  = "ament_cmake"
+
+[[cmake.target]]
+name     = "counter_lib"
+type     = "library"
+sources  = ["src/counter.cpp"]
+
+[[cmake.target]]
+name     = "counter_node"
+type     = "executable"
+sources  = ["src/counter_node.cpp", "src/counter.cpp"]
+packages = ["rclcpp", "std_msgs"]
+
+[dependencies]
+depend = ["rclcpp", "std_msgs"]
